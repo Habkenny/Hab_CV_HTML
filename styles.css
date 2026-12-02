@@ -1,299 +1,101 @@
-
 :root {
-  --text: #202b36;
+  color-scheme: light;
+  --ink: #1c2936;
   --heading: #17324d;
-  --muted: #526170;
-  --rule: #d6dde4;
-  --page: #ffffff;
-  --background: #edf1f5;
+  --muted: #536475;
+  --accent: #287c83;
+  --rule: #d7e0e7;
+  --paper: #fff;
+  --canvas: #eaf0f4;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  font-size: 14px;
-}
-
+* { box-sizing: border-box; }
+html { font-size: 14px; }
 body {
   margin: 0;
-  padding: 32px 16px;
-  background: var(--background);
-  color: var(--text);
+  padding: 28px 16px 42px;
+  background: var(--canvas);
+  color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.48;
 }
-
+.toolbar { max-width: 850px; margin: 0 auto 14px; text-align: right; }
+.print-button {
+  border: 0;
+  border-radius: 5px;
+  padding: 11px 17px;
+  background: var(--heading);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.print-button:hover, .print-button:focus-visible { background: var(--accent); }
+.print-button:focus-visible { outline: 3px solid #86c9ce; outline-offset: 3px; }
 .cv {
   width: 100%;
   max-width: 850px;
+  min-height: 1100px;
   margin: 0 auto;
-  padding: 42px 48px;
-  background: var(--page);
-  box-shadow: 0 3px 18px rgb(20 35 50 / 9%);
+  padding: 42px 50px;
+  background: var(--paper);
+  box-shadow: 0 5px 24px rgb(20 35 50 / 10%);
 }
-
-.cv-header {
-  padding-bottom: 18px;
-  border-bottom: 2px solid var(--heading);
-}
-
-.cv-header h1 {
-  margin: 0 0 5px;
-  color: var(--heading);
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.035em;
-}
-
-.headline {
-  margin: 0 0 12px;
-  color: var(--heading);
-  font-size: 0.96rem;
-  font-weight: 700;
-}
-
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 14px;
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-style: normal;
-}
-
-.contact a,
-.project-link a {
-  color: inherit;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.cv-section {
-  margin-top: 22px;
-}
-
-.cv-section > h2 {
-  margin: 0 0 11px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--heading);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.055em;
-  line-height: 1.35;
-}
-
-.cv-section p {
-  margin-top: 0;
-  margin-bottom: 8px;
-}
-
-.cv-section ul {
-  margin: 6px 0 0;
-  padding-left: 20px;
-}
-
-.cv-section li {
-  margin-bottom: 4px;
-  padding-left: 2px;
-}
-
-.job,
-.project,
-.education {
-  margin-bottom: 16px;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.job:last-child,
-.project:last-child,
-.education:last-child {
-  margin-bottom: 0;
-}
-
-.job-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.job-heading h3,
-.project h3 {
-  margin: 0 0 3px;
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.job-date {
-  flex-shrink: 0;
-  margin: 0 !important;
-  color: var(--muted);
-  font-size: 0.88rem;
-  text-align: right;
-}
-
-.job-title {
-  margin-bottom: 5px !important;
-  color: var(--muted);
-  font-size: 0.93rem;
-  font-weight: 600;
-}
-
-.job ul {
-  margin-top: 5px;
-}
-
-.project p {
-  margin-bottom: 5px;
-}
-
-.project-link {
-  font-size: 0.88rem;
-  overflow-wrap: anywhere;
-}
-
-.separator {
-  padding: 0 4px;
-  color: var(--muted);
-}
-
-a {
-  overflow-wrap: anywhere;
-}
+.cv-header { padding-bottom: 18px; border-bottom: 2px solid var(--heading); }
+.eyebrow { margin: 0 0 5px; color: var(--accent); font-size: .73rem; font-weight: 700; letter-spacing: .16em; }
+h1 { margin: 0 0 4px; color: var(--heading); font-size: 2.2rem; line-height: 1.15; letter-spacing: .035em; }
+.headline { margin: 0 0 13px; color: var(--heading); font-size: .95rem; font-weight: 700; letter-spacing: .025em; }
+.contact { display: flex; flex-wrap: wrap; gap: 5px 15px; color: var(--muted); font-size: .84rem; font-style: normal; }
+a { color: inherit; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.cv-section { margin-top: 20px; }
+.cv-section > h2 { margin: 0 0 9px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); color: var(--heading); font-size: .91rem; letter-spacing: .1em; line-height: 1.4; }
+.cv-section p { margin: 0 0 6px; }
+.skill-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.skill-grid p { margin-bottom: 6px; }
+.job, .project, .education { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+.job:last-child, .project:last-child, .education:last-child { margin-bottom: 0; }
+.job-heading, .project-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.job-heading h3, .project h3 { margin: 0 0 2px; color: var(--ink); font-size: .98rem; line-height: 1.4; }
+.job-date { flex-shrink: 0; margin: 0 !important; color: var(--muted); font-size: .82rem; text-align: right; }
+.job-title { margin-bottom: 4px !important; color: var(--muted); font-size: .88rem; font-weight: 700; }
+.job ul { margin: 4px 0 0; padding-left: 19px; }
+.job li { margin-bottom: 3px; padding-left: 2px; }
+.separator { padding: 0 3px; color: var(--muted); }
+.project-heading a { flex-shrink: 0; color: var(--accent); font-size: .8rem; font-weight: 700; }
+.project p { margin-top: 1px; font-size: .9rem; }
+.cv-footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8rem; }
 
 @media (hover: hover) {
-  .contact a:hover,
-  .project-link a:hover {
-    text-decoration: underline;
-  }
+  .contact a:hover, .project-heading a:hover { color: var(--accent); }
+}
+@media (max-width: 640px) {
+  body { padding: 0; font-size: .95rem; }
+  .toolbar { padding: 12px 16px; margin: 0; background: var(--paper); }
+  .cv { min-height: 0; padding: 26px 21px; box-shadow: none; }
+  h1 { font-size: 1.8rem; }
+  .contact { flex-direction: column; gap: 3px; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .job-heading { display: block; }
+  .job-date { margin-bottom: 3px !important; text-align: left; }
 }
 
-@media screen and (max-width: 640px) {
-  body {
-    padding: 0;
-    font-size: 0.96rem;
-  }
-
-  .cv {
-    padding: 25px 20px;
-    box-shadow: none;
-  }
-
-  .cv-header h1 {
-    font-size: 1.7rem;
-  }
-
-  .headline {
-    font-size: 0.9rem;
-  }
-
-  .contact {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .cv-section {
-    margin-top: 19px;
-  }
-
-  .job-heading {
-    display: block;
-  }
-
-  .job-date {
-    margin-bottom: 5px !important;
-    text-align: left;
-  }
-}
-
-@page {
-  size: A4;
-  margin: 12mm 13mm;
-}
-
+@page { size: A4; margin: 12mm 13mm; }
 @media print {
-  html {
-    font-size: 10pt;
-  }
-
-  body {
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-    color: #000000;
-    font-size: 10pt;
-    line-height: 1.35;
-  }
-
-  .cv {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    box-shadow: none;
-  }
-
-  .cv-header {
-    padding-bottom: 10px;
-    border-bottom: 1.5px solid #17324d;
-  }
-
-  .cv-header h1 {
-    font-size: 19pt;
-  }
-
-  .headline {
-    font-size: 9.5pt;
-  }
-
-  .contact {
-    gap: 3px 10px;
-    font-size: 8.5pt;
-  }
-
-  .cv-section {
-    margin-top: 14px;
-  }
-
-  .cv-section > h2 {
-    margin-bottom: 7px;
-    font-size: 10pt;
-  }
-
-  .job,
-  .project,
-  .education {
-    margin-bottom: 10px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .job-heading h3,
-  .project h3 {
-    font-size: 9.5pt;
-  }
-
-  .job-date,
-  .job-title,
-  .project-link {
-    font-size: 8.5pt;
-  }
-
-  a {
-    color: #000000;
-    text-decoration: none;
-  }
-
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+  html { font-size: 9.5pt; }
+  body { margin: 0; padding: 0; background: #fff; color: #111; font-size: 9.5pt; line-height: 1.34; }
+  .toolbar { display: none !important; }
+  .cv { width: 100%; max-width: none; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  .cv-header { padding-bottom: 9px; }
+  h1 { font-size: 19pt; }
+  .headline { font-size: 9pt; }
+  .contact { gap: 3px 11px; font-size: 8pt; }
+  .cv-section { margin-top: 12px; }
+  .cv-section > h2 { margin-bottom: 6px; font-size: 9pt; }
+  .job, .project, .education { margin-bottom: 8px; }
+  .job-heading h3, .project h3 { font-size: 9pt; }
+  .job-date, .job-title, .project-heading a { font-size: 8pt; }
+  .job li { margin-bottom: 2px; }
+  .cv-footer { margin-top: 12px; }
+  a { color: inherit; text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
